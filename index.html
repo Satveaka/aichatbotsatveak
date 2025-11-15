@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ChatBot Landing Page</title>
+
+<style>
+/* ---- GLOBAL ---- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-image: url("https://repository-images.githubusercontent.com/523814213/c5ac1ba5-e8e2-44e2-b8fb-b3bac51c05bd");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ---- HOME PAGE ---- */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  text-align: center;
+}
+
+h1 {
+  font-size: 4rem;
+  color: white;
+  text-shadow: 2px 2px black;
+}
+p {
+  font-size: 1.5rem;
+  color: white;
+}
+button {
+  background-color: white;
+  color: black;
+  font-size: 2rem;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  background-color: black;
+  color: white;
+}
+
+.footer {
+  margin-top: 40px;
+  text-align: center;
+  color: white;
+  font-size: 13px;
+}
+
+/* ---- CHAT PAGE ---- */
+#chatPage {
+  display: none;
+  height: 100vh;
+  width: 100%;
+  background:#00000080;
+  backdrop-filter: blur(5px);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.chat-box {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-output {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+.chat-input {
+  margin-top: 10px;
+  display: flex;
+}
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+}
+.chat-input button {
+  padding: 10px;
+}
+
+.chat-message {
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 80%;
+}
+.chat-message-user {
+  background: #d1ffd1;
+  align-self: flex-end;
+}
+.chat-message-chatbot {
+  background: #e0e0ff;
+  align-self: flex-start;
+}
+
+.edit-button {
+  margin-left: 10px;
+  font-size: 10px;
+  padding: 3px;
+}
+
+.bubble { display: flex; }
+.circle {
+  width: 5px;
+  height: 5px;
+  background: gray;
+  border-radius: 50%;
+  margin: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+  <div class="container">
+    <h1>Welcome to My Basic ChatBot Project</h1>
+    <p>This project is a simple chatbot Example made using HTML, CSS and JavaScript.</p>
+    <button onclick="openChat()">Start Chatting</button>
+  </div>
+  <div class="footer">
+    © 2023 NullSecurityTeam • <a href="#" style="color:yellow;">GitHub</a>
+  </div>
+</div>
+
+<!-- CHAT PAGE -->
+<div id="chatPage">
+  <button onclick="closeChat()" style="font-size:18px;margin-bottom:10px;">⬅ Back</button>
+  <div class="chat-box">
+    <div class="chat-output"></div>
+
+    <div class="chat-input">
+      <form style="display:flex;width:100%;">
+        <input type="text" placeholder="Type something...">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+/* PAGE SWITCHING */
+function openChat() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("chatPage").style.display = "block";
+}
+function closeChat() {
+  document.getElementById("chatPage").style.display = "none";
+  document.getElementById("homePage").style.display = "block";
+}
+
+/* ---- CHATBOT LOGIC ---- */
+const chatForm = document.querySelector('.chat-input form');
+const chatInput = document.querySelector('.chat-input input');
+const chatOutput = document.querySelector('.chat-output');
+
+let chatbotResponses = {
+  "hi": "Hello!",
+  "hello": "Hi there!",
+  "how are you": "I'm doing well!",
+  "bye": "Goodbye!",
+  "default": "Sorry, I didn't understand that."
+};
+
+chatForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const userInput = chatInput.value.trim().toLowerCase();
+  if (!userInput) return;
+
+  addChat("user", userInput);
+  chatInput.value = "";
+
+  process(userInput);
+});
+
+function addChat(sender, message) {
+  const msg = document.createElement("div");
+  msg.classList.add("chat-message", `chat-message-${sender}`);
+  msg.innerText = message;
+
+  chatOutput.appendChild(msg);
+  chatOutput.scrollTop = chatOutput.scrollHeight;
+}
+
+function process(message) {
+  let response = chatbotResponses[message] || chatbotResponses["default"];
+  setTimeout(() => addChat("chatbot", response), 500);
+}
+</script>
+
+</body>
+</html>
